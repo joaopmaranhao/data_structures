@@ -1,20 +1,20 @@
 #ifndef NODE_BST_H
 #define NODE_BST_H
 
-typedef struct Node {
+typedef struct bst_node {
         int info;
-        struct Node* left_child;
-        struct Node* right_child;
-} Node;
+        struct bst_node* left_child;
+        struct bst_node* right_child;
+} bst_node;
 
-typedef struct BST {
-        Node* root;
-} BST;
+typedef struct bst {
+        bst_node* root;
+} bst;
 
-BST* bst_create();
-int bst_insert(BST* t, int info);
-Node* bst_node_search(Node* n, int info);
-Node* bst_search(BST* t, int info);
-int bst_node_remove(Node** n, int info);
-int bst_remove(BST* t, int info);
-void bst_destroy(BST* t);
+bst* bst_create();
+int bst_insert(bst* t, int info);
+bst_node* bst_node_search(bst_node* n, int info);
+bst_node* bst_search(bst* t, int info);
+int bst_node_remove(bst_node** n, int info);
+int bst_remove(bst* t, int info);
+void bst_destroy(bst* t);

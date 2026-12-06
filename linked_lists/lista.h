@@ -4,22 +4,22 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct Node node;
+typedef struct list_node list_node;
 
-node* createNode(int info);
+list_node* create_list(int info);
+void destroy_list(list_node** phead);
 
-int insertFront(node** phead, int info);
-int insertIn(node** phead, int info, int idx);
-int insertBack(node** phead, int info);
+int insert_front(list_node** phead, int info);
+int insert_inpos(list_node** phead, int info, int idx);
+int insert_back(list_node** phead, int info);
 
-node* searchInfo(node* head, int info);
-node* searchIndex(node* head, int idx);
+list_node* search_info(list_node* head, int info);
+list_node* search_index(list_node* head, int idx);
 
-int removeInfo(node** phead, int info);
-int removeIndex(node** phead, int idx);
+int remove_info(list_node** phead, int info);
+int remove_index(list_node** phead, int idx);
 
-int sortList(node* head);
-void freeList(node** phead);
-void printList(node* head);
+void print_list(list_node* head);
+int sort_list(list_node* head);
 
 #endif

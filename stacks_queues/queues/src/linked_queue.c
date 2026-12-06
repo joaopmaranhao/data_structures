@@ -6,15 +6,15 @@ typedef struct node{
         int info;
         struct node* next;
         struct node* prev;
-}Node;
+}queue_node;
 
 typedef struct queue {
-        Node* front;
-        Node* rear;
-}Queue;
+        queue_node* front;
+        queue_node* rear;
+}queue;
 
-Node* create_node(int info){
-        Node* n = (Node*)malloc(sizeof(Node));
+queue_node* create_node(int info){
+        queue_node* n = (queue_node*)malloc(sizeof(queue_node));
         if(n == NULL) return NULL;
         n->info = info;
         n->next = NULL;
@@ -22,20 +22,20 @@ Node* create_node(int info){
         return n;
 }
 
-Queue* queue_create(){
-        Queue* q = (Queue*)malloc(sizeof(Queue));
+queue* queue_create(){
+        queue* q = (queue*)malloc(sizeof(queue));
         if(q == NULL) return NULL;
         q->front = NULL;
         q->rear = NULL;
         return q;
 }
 
-void queue_free(Queue** pq){
+void queue_free(queue** pq){
         if(pq == NULL || *pq == NULL) return;
         
-        Node* aux = (*pq)->front;
+        queue_node* aux = (*pq)->front;
         while(aux != NULL){
-                Node* temp = aux;
+                queue_node* temp = aux;
                 aux = aux->next;
                 free(temp);
         }
@@ -43,15 +43,15 @@ void queue_free(Queue** pq){
         *pq = NULL;
 }
 
-int queue_is_empty(Queue* q){
+int queue_is_empty(queue* q){
         if(q == NULL) return -1;
         return (q->front == NULL);
 }
 
-int queue_size(Queue* q){
+int queue_size(queue* q){
         if(q == NULL) return -1;
         int count = 0;
-        Node* aux = q->front;
+        queue_node* aux = q->front;
         while(aux != NULL){
                 count++;
                 aux = aux->next;
@@ -59,9 +59,9 @@ int queue_size(Queue* q){
         return count;
 }
 
-int queue_insert(Queue* q, int info){
+int queue_insert(queue* q, int info){
         if(q == NULL) return -1;
-        Node* new = create_node(info);
+        queue_node* new = create_node(info);
         if(new == NULL) return -1;
         if(q->rear == NULL){
                 q->front = new;
@@ -74,9 +74,9 @@ int queue_insert(Queue* q, int info){
         return 0;
 }
 
-int queue_remove(Queue* q,  int* rm_value){
+int queue_remove(queue* q,  int* rm_value){
         if(q == NULL || q->front == NULL) return -1;
-        Node* temp = q->front;
+        queue_node* temp = q->front;
         *rm_value = temp->info;
 
         q->front = q->front->next;
@@ -89,9 +89,9 @@ int queue_remove(Queue* q,  int* rm_value){
         return 0;
 }
 
-void queue_print(Queue* q){
+void queue_print(queue* q){
         if(q == NULL) return;
-        Node* aux = q->front;
+        queue_node* aux = q->front;
         while(aux != NULL){
                 printf("%d ", aux->info);
                 aux = aux->next;

@@ -1,13 +1,13 @@
 #ifndef _HEAP_BST_H_
 #define _HEAP_BST_H_
 
-typedef struct heap_bst HeapBST;
+typedef struct heap_bst heap_bst;
 
-HeapBST* heap_bst_create();
-int heap_bst_search(HeapBST* hb, int info);
-int heap_bst_insert(HeapBST** hb, int info);
-int heap_bst_delete(HeapBST** hb, int info);
-void free_heap_bst(HeapBST** hb);
-void heap_bst_print(HeapBST* hb);
+heap_bst* heap_bst_create();
+int heap_bst_search(heap_bst* hb, int info);
+int heap_bst_insert(heap_bst** hb, int info);
+int heap_bst_delete(heap_bst** hb, int info);
+void free_heap_bst(heap_bst** hb);
+void heap_bst_print(heap_bst* hb);
 
 #endif

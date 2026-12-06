@@ -4,10 +4,10 @@
 #include "../stacks_queues/include/stack.h"
 #include "../stacks_queues/include/queue.h"
 
-Graph* graph_create(int num_vertices) {
+graph* graph_create(int num_vertices) {
         if (num_vertices <= 0) return NULL;
 
-        Graph* g = (Graph*)malloc(sizeof(Graph));
+        graph* g = (graph*)malloc(sizeof(graph));
         if (!g) return NULL;
 
         g->num_vertices = num_vertices;
@@ -30,7 +30,7 @@ Graph* graph_create(int num_vertices) {
         return g;
 }
 
-Graph* graph_destroy(Graph* g) {
+graph* graph_destroy(graph* g) {
         if (!g) return NULL;
 
         for (int i = 0; i < g->num_vertices; i++) {
@@ -41,7 +41,7 @@ Graph* graph_destroy(Graph* g) {
         return NULL;
 }
 
-int graph_bfs(Graph* g, int start_vertex, int* visited) {
+int graph_bfs(graph* g, int start_vertex, int* visited) {
         if (!g || start_vertex < 0 || start_vertex >= g->num_vertices) return -1;
 
         Queue* q = queue_create();
@@ -62,7 +62,7 @@ int graph_bfs(Graph* g, int start_vertex, int* visited) {
         return 0;
 }
 
-int graph_dfs(Graph* g, int start_vertex, int* visited) {
+int graph_dfs(graph* g, int start_vertex, int* visited) {
         if (!g || start_vertex < 0 || start_vertex >= g->num_vertices) return -1;
 
         Stack* s = stack_create();

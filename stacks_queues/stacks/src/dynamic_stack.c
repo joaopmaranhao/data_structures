@@ -6,10 +6,10 @@ typedef struct stack {
         int* values;
         int top;
         int max;
-}Stack;
+}stack;
 
-Stack* stack_create(){
-        Stack* s = (Stack*)malloc(sizeof(Stack));
+stack* stack_create(){
+        stack* s = (stack*)malloc(sizeof(stack));
         if(!s) return NULL;
 
         s->max = STACK_SIZE;
@@ -19,7 +19,7 @@ Stack* stack_create(){
         return s;
 }
 
-void stack_free(Stack** ps){
+void stack_free(stack** ps){
     if(ps == NULL || *ps == NULL) return;
 
     free((*ps)->values);
@@ -27,26 +27,26 @@ void stack_free(Stack** ps){
     *ps = NULL;
 }
 
-int stack_is_full(Stack* s){
+int stack_is_full(stack* s){
 	if(s == NULL) return -1;
 
 	if(s->top == s->max - 1) return 1;
 	return 0;
 }
 
-int stack_is_empty(Stack* s){
+int stack_is_empty(stack* s){
 	if(s == NULL) return -1;
 
 	if(s->top == -1) return 1;
 	return 0;
 }
 
-int stack_size(Stack* s){
+int stack_size(stack* s){
 	if(s == NULL) return -1;
 	return s->top + 1;
 }
 
-int stack_push(Stack* s, int info){
+int stack_push(stack* s, int info){
         if(s == NULL) return -1;
 
 	if(stack_is_full(s)){
@@ -63,7 +63,7 @@ int stack_push(Stack* s, int info){
 	return 1;
 }
 
-int stack_pop(Stack *s, int* pop_value) {
+int stack_pop(stack *s, int* pop_value) {
         if(s == NULL) return -1;
 	if(stack_is_empty(s)) return 0;
 
@@ -84,7 +84,7 @@ int stack_pop(Stack *s, int* pop_value) {
 	return 1;
 }
 
-int stack_top(Stack* s){
+int stack_top(stack* s){
 	if(s == NULL) return -1;
 	return s->values[s->top];
 }

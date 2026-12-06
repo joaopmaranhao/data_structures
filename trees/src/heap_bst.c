@@ -4,18 +4,18 @@
 
 #define MAX_SIZE 100
 
-typedef struct tree{
+typedef struct heap_bst{
 	int values[MAX_SIZE];
-}Heap_BST;
+}heap_bst;
 
-Heap_BST* heap_bst_create(){
-	Heap_BST* hb = (Heap_BST*)malloc(sizeof(Heap_BST));
+heap_bst* heap_bst_create(){
+	heap_bst* hb = (heap_bst*)malloc(sizeof(heap_bst));
 	if(hb == NULL) return NULL;
 
 	return hb;
 }
 
-int heap_bst_search(Heap_BST* hb, int info){
+int heap_bst_search(heap_bst* hb, int info){
 	int iterator = 0;
 
 	while(iterator <= MAX_SIZE){
@@ -30,7 +30,7 @@ int heap_bst_search(Heap_BST* hb, int info){
 	return -1;
 }
 
-int heap_bst_insert(Heap_BST** hb, int info){
+int heap_bst_insert(heap_bst** hb, int info){
 	int i = 0;
 
 	while(i <= MAX_SIZE){
@@ -46,7 +46,7 @@ int heap_bst_insert(Heap_BST** hb, int info){
 	return 0;
 }
 
-int heap_bst_delete(Heap_BST** hb, int info){
+int heap_bst_delete(heap_bst** hb, int info){
 	int i = 0;
 
 	while(i <= MAX_SIZE){
@@ -62,12 +62,12 @@ int heap_bst_delete(Heap_BST** hb, int info){
 	return 0;
 }
 
-void free_heap_bst(Heap_BST** hb){
+void free_heap_bst(heap_bst** hb){
 	free(*hb);
 	*hb = NULL;
 }
 
-void heap_bst_print(Heap_BST* hb){
+void heap_bst_print(heap_bst* hb){
 	for(int i = 0; i < MAX_SIZE; i++){
 		if(hb->values[i] != 0){
 			printf("%d ", hb->values[i]);

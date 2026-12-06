@@ -6,31 +6,31 @@ typedef struct queue {
 	int elements[QUEUE_SIZE];
 	int start;
 	int end;
-}Queue;
+}queue;
 
-Queue* create_queue() {
-	Queue* q = (Queue*)malloc(sizeof(Queue));
+queue* create_queue() {
+	queue* q = (queue*)malloc(sizeof(queue));
 	q->start = 0;
 	q->end = 0;
 
 	return q;
 }
 
-int queue_is_empty(Queue* q){
+int queue_is_empty(queue* q){
 	if(!q) return -1;
 
 	if(q->start == q->end) return 1;
 	return 0;
 }
 
-int queue_is_full(Queue* q){
+int queue_is_full(queue* q){
 	if(!q) return -1;
 
 	if((q->end + 1) % QUEUE_SIZE == q->start) return 1;
 	return 0;
 }
 
-int queue_size(Queue* q){
+int queue_size(queue* q){
     if(!q) return -1;
 
     if(q->end >= q->start)
@@ -39,7 +39,7 @@ int queue_size(Queue* q){
     return QUEUE_SIZE - q->start + q->end;
 }
 
-int queue_insert(Queue* q, int info){
+int queue_insert(queue* q, int info){
 	if(!q) return -1;
 
 	if(queue_is_full(q)) return 0;
@@ -50,7 +50,7 @@ int queue_insert(Queue* q, int info){
 	return 1;
 }
 
-int queue_remove(Queue* q, int* rm_value){
+int queue_remove(queue* q, int* rm_value){
 	if(!q) return -1;
 	if(queue_is_empty(q)) return 0;
 
@@ -62,7 +62,7 @@ int queue_remove(Queue* q, int* rm_value){
     	return 1;
 }
 
-void queue_free(Queue** pq){
+void queue_free(queue** pq){
 	if(!pq) return;
 	free(*pq);
 	pq = NULL;
@@ -70,7 +70,7 @@ void queue_free(Queue** pq){
 	return;
 }
 
-void queue_print(Queue* q){
+void queue_print(queue* q){
 	printf("[ ");
 	for(size_t i = q->start; i != q->end; i = (i+1) % QUEUE_SIZE) {
 		printf("%d ",  q->elements[i]);
@@ -80,7 +80,7 @@ void queue_print(Queue* q){
 
 int main(){
 
-	Queue* q = create_queue();
+	queue* q = create_queue();
 
 	queue_insert(q, 3);
 	queue_insert(q, 5);

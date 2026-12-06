@@ -2,7 +2,7 @@
 #include <string.h>
 #include "../lista.h"
 
-int comprimento(node* l) {
+int comprimento(list_node* l) {
       int count = 0;
 
     while (l != NULL) {
@@ -14,7 +14,7 @@ int comprimento(node* l) {
 }
 
 
-int maiores_que_n(node* l, int n) {
+int maiores_que_n(list_node* l, int n) {
     int count = 0;
 
     while (l != NULL) {
@@ -25,9 +25,9 @@ int maiores_que_n(node* l, int n) {
     return count;
 }
 
-node* last(node* l) {
+list_node* last(list_node* l) {
     if(l == NULL) return NULL;
-    node* aux = l;
+    list_node* aux = l;
 
     while(aux->next != NULL){
         aux = aux->next;
@@ -35,11 +35,11 @@ node* last(node* l) {
     return aux;
 }
 
-node* concatena(node* l1, node* l2) {
+list_node* concatena(list_node* l1, list_node* l2) {
     if (l1 == NULL) return l2;
     if (l2 == NULL) return l1;
 
-    node* aux = l1;
+    list_node* aux = l1;
 
     while (aux->next != NULL) {
         aux = aux->next;
@@ -49,13 +49,13 @@ node* concatena(node* l1, node* l2) {
     return l1;
 }
 
-node* retira_n(node* l, int n) {
-    node* result = NULL;
+list_node* retira_n(list_node* l, int n) {
+    list_node* result = NULL;
 
     while (l != NULL) {
         if(l->info > n) {
             
-            insertBack(&result, l->info);
+            insert_back(&result, l->info);
         }
         l = l->next;
     }
@@ -63,10 +63,10 @@ node* retira_n(node* l, int n) {
     return result;
 }
 
-node* separa(node* l, int n) {
+list_node* separa(list_node* l, int n) {
     if (l == NULL) return NULL;
 
-    node* aux = l;
+    list_node* aux = l;
 
     while (aux != NULL && aux->info != n) {
         aux = aux->next;
@@ -74,45 +74,45 @@ node* separa(node* l, int n) {
 
     if (aux == NULL) return NULL;
 
-    node* separada = aux->next;
+    list_node* separada = aux->next;
     aux->next = NULL;
 
     return separada;
 }
 
-node* merge(node* l1, node* l2) {
-    node* result = NULL;
+list_node* merge(list_node* l1, list_node* l2) {
+    list_node* result = NULL;
 
     while (l1 != NULL && l2 != NULL) {
-        insertBack(&result, l1->info);
-        insertBack(&result, l2->info);
+        insert_back(&result, l1->info);
+        insert_back(&result, l2->info);
         l1 = l1->next;
         l2 = l2->next;
     }
 
     while (l1 != NULL) {
-        insertBack(&result, l1->info);
+        insert_back(&result, l1->info);
         l1 = l1->next;
     }
 
     while (l2 != NULL) {
-        insertBack(&result, l2->info);
+        insert_back(&result, l2->info);
         l2 = l2->next;
     }
 
     return result;
 }
 
-node* invert(node* l) {
-    node* inverted = NULL;
+list_node* invert(list_node* l) {
+    list_node* inverted = NULL;
 
     while(l != NULL) {
-        insertFront(&inverted, l->info);
+        insert_front(&inverted, l->info);
     }
     return inverted;
 }
 
-int is_equal(node* l1, node* l2) {
+int is_equal(list_node* l1, list_node* l2) {
     while (l1 != NULL && l2 != NULL) {
         if (strcmp(l1->info, l2->info) != 0)
             return 0;
@@ -124,12 +124,12 @@ int is_equal(node* l1, node* l2) {
     return l1 == NULL && l2 == NULL;
 }
 
-node* copia(node* l) {
-    node* result = NULL;
-    node* tail = NULL;
+list_node* copia(list_node* l) {
+    list_node* result = NULL;
+    list_node* tail = NULL;
 
     while (l != NULL) {
-        node* novo = malloc(sizeof(node));
+        list_node* novo = malloc(sizeof(list_node));
         if (!novo) return NULL;
 
         novo->info = malloc(strlen(l->info) + 1);
@@ -152,10 +152,10 @@ node* copia(node* l) {
     return result;
 }
 
-int remove_lista_circular(node** head, int info) {
+int remove_lista_circular(list_node** head, int info) {
     if (*head == NULL) return 0;
 
-    node* aux = *head;
+    list_node* aux = *head;
 
     do {
         if (aux->info == info) {
@@ -186,8 +186,8 @@ int remove_lista_circular(node** head, int info) {
     return 0;
 }
 
-int insert_before_head(node** head, int info) {
-    node* novo = malloc(sizeof(node));
+int insert_before_head(list_node** head, int info) {
+    list_node* novo = malloc(sizeof(list_node));
     if (novo == NULL) return 0;
 
     novo->info = info;
@@ -200,7 +200,7 @@ int insert_before_head(node** head, int info) {
         return 1;
     }
 
-    node* last = (*head)->prev;
+    list_node* last = (*head)->prev;
 
     // Liga o novo nó
     novo->next = *head;

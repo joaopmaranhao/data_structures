@@ -2,13 +2,13 @@
 #include <stdlib.h>
 #include "lista.h"
 
-typedef struct Node {
+typedef struct list_node {
     int info;
-    struct Node* next;
-} node;
+    struct list_node* next;
+} list_node;
 
-node* createNode(int info) {
-    node* novo = malloc(sizeof(node));
+list_node* create_node(int info) {
+    list_node* novo = malloc(sizeof(list_node));
     if (novo == NULL) return NULL;
 
     novo->info = info;
@@ -16,8 +16,8 @@ node* createNode(int info) {
     return novo;
 }
 
-int insertFront(node** phead, int info) {
-    node* novo = createNode(info);
+int insert_front(list_node** phead, int info) {
+    list_node* novo = create_node(info);
     if (!novo) return 0;
 
     novo->next = *phead;
@@ -25,8 +25,8 @@ int insertFront(node** phead, int info) {
     return 1;
 }
 
-int insertBack(node** phead, int info) {
-    node* novo = createNode(info);
+int insert_back(list_node** phead, int info) {
+    list_node* novo = create_node(info);
     if (!novo) return 0;
 
     if (*phead == NULL) {
@@ -34,7 +34,7 @@ int insertBack(node** phead, int info) {
         return 1;
     }
 
-    node* aux = *phead;
+    list_node* aux = *phead;
     while (aux->next != NULL)
         aux = aux->next;
 
@@ -42,13 +42,13 @@ int insertBack(node** phead, int info) {
     return 1;
 }
 
-int insertIn(node** phead, int info, int idx) {
+int insert_in(list_node** phead, int info, int idx) {
     if (idx < 0) return 0;
 
     if (idx == 0)
-        return insertFront(phead, info);
+        return insert_front(phead, info);
 
-    node* aux = *phead;
+    list_node* aux = *phead;
     int count = 0;
 
     while (aux != NULL && count < idx - 1) {
@@ -58,7 +58,7 @@ int insertIn(node** phead, int info, int idx) {
 
     if (aux == NULL) return 0;
 
-    node* novo = createNode(info);
+    list_node* novo = create_node(info);
     if (!novo) return 0;
 
     novo->next = aux->next;
@@ -67,7 +67,7 @@ int insertIn(node** phead, int info, int idx) {
 }
 
 
-node* searchInfo(node* head, int info) {
+list_node* search_info(list_node* head, int info) {
     while (head != NULL) {
         if (head->info == info)
             return head;
@@ -76,7 +76,7 @@ node* searchInfo(node* head, int info) {
     return NULL;
 }
 
-node* searchIndex(node* head, int idx) {
+list_node* search_index(list_node* head, int idx) {
     int count = 0;
 
     while (head != NULL) {
@@ -88,39 +88,39 @@ node* searchIndex(node* head, int idx) {
     return NULL;
 }
 
-int removeInfo(node** phead, int info) {
+int remove_info(list_node** phead, int info) {
     if (*phead == NULL) return 0;
 
     if ((*phead)->info == info) {
-        node* temp = *phead;
+        list_node* temp = *phead;
         *phead = temp->next;
         free(temp);
         return 1;
     }
 
-    node* aux = *phead;
+    list_node* aux = *phead;
     while (aux->next != NULL && aux->next->info != info)
         aux = aux->next;
 
     if (aux->next == NULL) return 0;
 
-    node* temp = aux->next;
+    list_node* temp = aux->next;
     aux->next = temp->next;
     free(temp);
     return 1;
 }
 
-int removeIndex(node** phead, int idx) {
+int remove_index(list_node** phead, int idx) {
     if (*phead == NULL || idx < 0) return 0;
 
     if (idx == 0) {
-        node* temp = *phead;
+        list_node* temp = *phead;
         *phead = temp->next;
         free(temp);
         return 1;
     }
 
-    node* aux = *phead;
+    list_node* aux = *phead;
     int count = 0;
 
     while (aux->next != NULL && count < idx - 1) {
@@ -130,7 +130,7 @@ int removeIndex(node** phead, int idx) {
 
     if (aux->next == NULL) return 0;
 
-    node* temp = aux->next;
+    list_node* temp = aux->next;
     aux->next = temp->next;
     free(temp);
     return 1;

@@ -4,21 +4,21 @@
 #include "../stacks_queues/include/stack.h"
 #include "../stacks_queues/include/queue.h"
 
-Graph* graph_create(int num_vertices) {
-        Graph* g = (Graph*)malloc(sizeof(Graph));
+graph* graph_create(int num_vertices) {
+        graph* g = (graph*)malloc(sizeof(graph));
         g->num_vertices = num_vertices;
-        g->adj_list = (Node**)malloc(num_vertices * sizeof(Node*));
+        g->adj_list = (graph_node**)malloc(num_vertices * sizeof(graph_node*));
         for (int i = 0; i < num_vertices; i++) {
                 g->adj_list[i] = NULL;
         }
         return g;
 }
 
-Graph* graph_destroy(Graph* g) {
+graph* graph_destroy(graph* g) {
         for (int i = 0; i < g->num_vertices; i++) {
-                Node* current = g->adj_list[i];
+                graph_node* current = g->adj_list[i];
                 while (current != NULL) {
-                        Node* temp = current;
+                        graph_node* temp = current;
                         current = current->next;
                         free(temp);
                 }
@@ -28,7 +28,7 @@ Graph* graph_destroy(Graph* g) {
         return NULL;
 }
 
-int graph_bfs(Graph* g, int start_vertex, int* visited) {
+int graph_bfs(graph* g, int start_vertex, int* visited) {
         if (!g || start_vertex < 0 || start_vertex >= g->num_vertices) return -1;
 
         Queue* q = queue_create();
@@ -40,7 +40,7 @@ int graph_bfs(Graph* g, int start_vertex, int* visited) {
         while (!queue_is_empty(q)) {
                 int v = queue_dequeue(q);
                 printf("%d ", v);
-                for (Node* current = g->adj_list[v]; current != NULL; current = current->next) {
+                for (graph_node* current = g->adj_list[v]; current != NULL; current = current->next) {
                         int u = current->vertex;
                         if (!visitado[u]) {
                                 visitado[u] = 1;
@@ -51,7 +51,7 @@ int graph_bfs(Graph* g, int start_vertex, int* visited) {
         return 0;
 }
 
-int graph_dfs(Graph* g, int start_vertex, int* visited) {
+int graph_dfs(graph* g, int start_vertex, int* visited) {
         if (!g || start_vertex < 0 || start_vertex >= g->num_vertices) return -1;
 
         Stack* s = stack_create();
@@ -63,7 +63,7 @@ int graph_dfs(Graph* g, int start_vertex, int* visited) {
         while (!stack_is_empty(s)) {
                 int v = stack_pop(s);
                 printf("%d ", v);
-                for (Node* current = g->adj_list[v]; current != NULL; current = current->next) {
+                for (graph_node* current = g->adj_list[v]; current != NULL; current = current->next) {
                         int u = current->vertex;
                         if (!visitado[u]) {
                                 visitado[u] = 1;

@@ -4,13 +4,13 @@
 
 #define SIZE 100
 
-float top(Stack* s) {
+float top(stack* s) {
         float top_value = stack_pop(p)
         stack_push(p, top_value);
         return top_value;
 }
 
-void transfer(Stack* s1, Stack* s2) {
+void transfer(stack* s1, stack* s2) {
         float temp[SIZE];
         int i = 0;
         while(s2->top != -1){
@@ -22,9 +22,9 @@ void transfer(Stack* s1, Stack* s2) {
         }
 }
 
-Stack* stack_copy(Stack* s){
-    Stack* copy = stack_create();
-    Stack* aux = stack_create();
+stack* stack_copy(stack* s){
+    stack* copy = stack_create();
+    stack* aux = stack_create();
     float temp;
 
     while(!stack_is_empty(s)){

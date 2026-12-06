@@ -7,11 +7,11 @@
 typedef struct graph {
         int num_vertices;
         int** adj_matrix;
-} Graph;
+} graph;
 
-Graph* graph_create(int num_vertices);
-Graph* graph_destroy(Graph* g);
-int graph_bfs(Graph* g, int start_vertex, int* visited);
-int graph_dfs(Graph* g, int start_vertex, int* visited);
+graph* graph_create(int num_vertices);
+graph* graph_destroy(graph* g);
+int graph_bfs(graph* g, int start_vertex, int* visited);
+int graph_dfs(graph* g, int start_vertex, int* visited);
 
 #endif

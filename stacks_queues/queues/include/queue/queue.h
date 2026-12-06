@@ -6,15 +6,15 @@
 
 #define QUEUE_SIZE 10
 
-typedef struct queue Queue;
+typedef struct queue queue;
 
-Queue* queue_create();
-int queue_is_empty(Queue* q);
-int queue_is_full(Queue* q);
-int queue_size(Queue* q);
-int queue_insert(Queue* q, int info);
-int queue_remove(Queue* q, int* rm_value);
-void queue_free(Queue** q);
-void queue_print(Queue* q);
+queue* queue_create();
+int queue_is_empty(queue* q);
+int queue_is_full(queue* q);
+int queue_size(queue* q);
+int queue_insert(queue* q, int info);
+int queue_remove(queue* q, int* rm_value);
+void queue_free(queue** q);
+void queue_print(queue* q);
 
 #endif

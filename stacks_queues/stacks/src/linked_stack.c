@@ -5,33 +5,33 @@
 typedef struct node{
         int info;
         struct node* next;
-}Node;
+}stack_node;
 
 typedef struct stack {
-        Node* top;
-}Stack;
+        stack_node* top;
+}stack;
 
-Node* create_node(int info){
-        Node* n = (Node*)malloc(sizeof(Node));
+stack_node* create_node(int info){
+        stack_node* n = (stack_node*)malloc(sizeof(stack_node));
         if(n == NULL) return NULL;
         n->info = info;
         n->next = NULL;
         return n;
 }
 
-Stack* stack_create(){
-        Stack* s = (Stack*)malloc(sizeof(Stack));
+stack* stack_create(){
+        stack* s = (stack*)malloc(sizeof(stack));
         if(s == NULL) return NULL;
         s->top = NULL;
         return s;
 }
 
-void stack_free(Stack** ps){
+void stack_free(stack** ps){
         if(ps == NULL || *ps == NULL) return;
         
-        Node* current = (*ps)->top;
+        stack_node* current = (*ps)->top;
         while(current != NULL){
-                Node* temp = current;
+                stack_node* temp = current;
                 current = current->next;
                 free(temp);
         }
@@ -39,29 +39,29 @@ void stack_free(Stack** ps){
         *ps = NULL;
 }
 
-void stack_push(Stack* s, int info){
+void stack_push(stack* s, int info){
         if(s == NULL) return;
-        Node* n = create_node(info);
+        stack_node* n = create_node(info);
         if(n == NULL) return;
         n->next = s->top;
         s->top = n;
 }
 
-int stack_pop(Stack* s){
+int stack_pop(stack* s){
         if(s == NULL || s->top == NULL) return -1;
-        Node* temp = s->top;
+        stack_node* temp = s->top;
         int info = temp->info;
         s->top = s->top->next;
         free(temp);
         return info;
 }
 
-int stack_top(Stack* s){
+int stack_top(stack* s){
         if(s == NULL || s->top == NULL) return -1;
         return s->top->info;
 }
 
-int stack_empty(Stack* s){
+int stack_empty(stack* s){
         if(s == NULL) return 1;
         return s->top == NULL;
 }

@@ -7,10 +7,10 @@
 typedef struct stack{
         char values[100];
         int top;
-}Stack;
+}stack;
 
 char* invert_string(char* str){
-        Stack* s = create_stack();
+        stack* s = create_stack();
         char inverted[MAX_SIZE];
         for(int i = 0; str[i] != '\0'; i++){
                 stack_push(s, str[i]);
@@ -33,7 +33,7 @@ int is_palindrome(char* str) {
 }
 
 int is_expr_valid(char* expr){
-        Stack* s = create_stack();
+        stack* s = create_stack();
         for(int i = 0; i != '\0'; i++){
                 if(expr[i] == '('){
                         stack_push(s, expr[i])

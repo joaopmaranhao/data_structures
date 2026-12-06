@@ -1,19 +1,19 @@
 #ifndef LIST_GRAPH_H
 #define LIST_GRAPH_H
 
-typedef struct node {
+typedef struct graph_node {
         int vertex;
-        struct node* next;
-} Node;
+        struct graph_node* next;
+} graph_node;
 
 typedef struct graph {
         int num_vertices;
-        Node** adj_list;
-} Graph;
+        graph_node** adj_list;
+} graph;
 
-Graph* graph_create(int num_vertices);
-Graph* graph_destroy(Graph* g);
-int graph_bfs(Graph* g, int start_vertex, int* visited);
-int graph_dfs(Graph* g, int start_vertex, int* visited);
+graph* graph_create(int num_vertices);
+graph* graph_destroy(graph* g);
+int graph_bfs(graph* g, int start_vertex, int* visited);
+int graph_dfs(graph* g, int start_vertex, int* visited);
 
 #endif

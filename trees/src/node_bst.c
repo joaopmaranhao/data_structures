@@ -2,15 +2,15 @@
 #include <stdlib.h>
 #include "include/node_bst.h"
 
-BST* bst_create() {
-        BST* bst = (BST*)malloc(sizeof(BST));
-        if (!bst) return NULL;
-        bst->root = NULL;
-        return bst;
+bst* bst_create() {
+        bst* t = (bst*)malloc(sizeof(bst));
+        if (!t) return NULL;
+        t->root = NULL;
+        return t;
 }
 
-Node* create_node(int info) {
-        Node* n = (Node*)malloc(sizeof(Node));
+bst_node* create_node(int info) {
+        bst_node* n = (bst_node*)malloc(sizeof(bst_node));
         if (!n) return NULL;
         n->info = info;
         n->left_child = NULL;       
@@ -18,7 +18,7 @@ Node* create_node(int info) {
         return n;
 }
 
-int bst_node_insert(Node** n, int info) {
+int bst_node_insert(bst_node** n, int info) {
         if (!n) return -1;
         if (*n == NULL) {
                 *n = create_node(info);
@@ -38,31 +38,31 @@ int bst_node_insert(Node** n, int info) {
         return 0;
 }
 
-int bst_insert(BST* t, int info) {
+int bst_insert(bst* t, int info) {
         if (!t) return -1;
         return bst_node_insert(&(t->root), info);
 }
 
-Node* bst_node_search(Node* n, int info) {
+bst_node* bst_node_search(bst_node* n, int info) {
         if (!n) return NULL;
         if (n->info == info) return n;
         if (n->info > info) return bst_node_search(n->left_child, info);
         return bst_node_search(n->right_child, info);
 }
 
-Node* bst_search(BST* t, int info) {
+bst_node* bst_search(bst* t, int info) {
         if (!t) return NULL;
         return bst_node_search(t->root, info);
 }
 
-static Node* min_node(Node* n) {
+static bst_node* min_node(bst_node* n) {
         while (n->left_child != NULL)
                 n = n->left_child;
         return n;
 }
 
 
-int bst_node_remove(Node** n, int info) {
+int bst_node_remove(bst_node** n, int info) {
         if(!n || !*n) return -1;
 
         if((*n)->info > info) {
@@ -73,31 +73,31 @@ int bst_node_remove(Node** n, int info) {
                 return bst_node_remove(&(*n)->right_child, info);
         }
 
-        Node* to_remove = *n;
+        bst_node* to_remove = *n;
         if (to_remove->left_child == NULL) {
                 *n = to_remove->right_child;
         } else if (to_remove->right_child == NULL) {
                 *n = to_remove->left_child;
         } else {
-                Node* min_right = min_node(to_remove->right_child);
+                bst_node* min_right = min_node(to_remove->right_child);
                 to_remove->info = min_right->info;
                 bst_node_remove(&to_remove->right_child, min_right->info);
                 return 1;
         }
 }
 
-int bst_remove(BST* t, int info) {
+int bst_remove(bst* t, int info) {
         if (!t) return -1;
         return bst_node_remove(&(t->root), info);
 }
 
-void bst_destroy(BST* t) {
+void bst_destroy(bst* t) {
         if (!t) return;
         bst_node_destroy(t->root);
         free(t);
 }
 
-void bst_node_destroy(Node* n) {
+void bst_node_destroy(bst_node* n) {
         if (!n) return;
         //freeing in post-order to avoid dangling pointers
         bst_node_destroy(n->left_child);
@@ -107,7 +107,7 @@ void bst_node_destroy(Node* n) {
 
 //PARTE AVL
 
-int bst_check_balanced(Node* n, int* height) {
+int bst_check_balanced(bst_node* n, int* height) {
         if (!n) { *height = -1; return 1; }
 
         int left_h, right_h;
@@ -118,15 +118,15 @@ int bst_check_balanced(Node* n, int* height) {
         return abs(left_h - right_h) <= 1;
 }
 
-int bst_is_balanced(Node* n) {
+int bst_is_balanced(bst_node* n) {
         int h;
         return bst_check_balanced(n, &h);
 }
 
-int bst_left_rotation(Node** n) {
+int bst_left_rotation(bst_node** n) {
         if (!n || !*n || !(*n)->right_child) return 0;
 
-        Node* new_root = (*n)->right_child;
+        bst_node* new_root = (*n)->right_child;
         (*n)->right_child = new_root->left_child;
         new_root->left_child = *n;
         *n = new_root;
@@ -134,10 +134,10 @@ int bst_left_rotation(Node** n) {
         return 1;
 }
 
-int bst_right_rotation(Node** n) {
+int bst_right_rotation(bst_node** n) {
         if (!n || !*n || !(*n)->left_child) return 0;
 
-        Node* new_root = (*n)->left_child;
+        bst_node* new_root = (*n)->left_child;
         (*n)->left_child = new_root->right_child;
         new_root->right_child = *n;
         *n = new_root;
@@ -145,7 +145,7 @@ int bst_right_rotation(Node** n) {
         return 1;
 }
 
-int bst_left_double_rotation(Node** n) {
+int bst_left_double_rotation(bst_node** n) {
         if (!n || !*n || !(*n)->left_child) return 0;
         if (!(*n)->left_child->right_child) return 0;
 
@@ -153,7 +153,7 @@ int bst_left_double_rotation(Node** n) {
         return bst_right_rotation(n);
 }
 
-int bst_right_double_rotation(Node** n) {
+int bst_right_double_rotation(bst_node** n) {
         if (!n || !*n || !(*n)->right_child) return 0;
         if (!(*n)->right_child->left_child) return 0;
 
@@ -163,12 +163,12 @@ int bst_right_double_rotation(Node** n) {
 
 //funções de exercicio
 
-int bst_pares(BST* t) {
+int bst_pares(bst* t) {
         if (!t) return -1;
         return bst_node_pares(t->root);
 }
 
-int bst_node_pares(Node* n){
+int bst_node_pares(bst_node* n){
         if(!n) return 0;
         int count = 0;
         if(n->info % 2 == 0) count++;
@@ -178,12 +178,12 @@ int bst_node_pares(Node* n){
         return count;
 }
 
-int bst_folhas(BST* t) {
+int bst_folhas(bst* t) {
         if (!t) return -1;
         return bst_node_folhas(t->root);
 }
 
-int bst_node_folhas(Node* t){
+int bst_node_folhas(bst_node* t){
         if(!t) return 0;
 
         int count = 0;
@@ -195,12 +195,12 @@ int bst_node_folhas(Node* t){
         return count;
 }
 
-int bst_umfilho(BST* t) {
+int bst_umfilho(bst* t) {
         if (!t) return -1;
         return bst_node_umfilho(t->root);
 }
 
-int bst_node_umfilho(Node* t){
+int bst_node_umfilho(bst_node* t){
         if(!t) return 0;
 
         int count = 0;
@@ -213,12 +213,12 @@ int bst_node_umfilho(Node* t){
         return count;
 }
 
-int bst_igual(BST* a, BST* b){
+int bst_igual(bst* a, bst* b){
         if(!a || !b) return -1;
         return bst_node_igual(a->root, b->root);
 }
 
-int bst_node_igual(Node* a, Node* b){
+int bst_node_igual(bst_node* a, bst_node* b){
         if(a == NULL && b == NULL) return 1;
         if(a == NULL || b == NULL) return 0;
         
@@ -227,15 +227,15 @@ int bst_node_igual(Node* a, Node* b){
                bst_node_igual(a->right_child, b->right_child);
 }
 
-BST* bst_copia(BST* t) {
+bst* bst_copia(bst* t) {
         if (!t) return NULL;
-        BST* copy = bst_create();
+        bst* copy = bst_create();
         if (!copy) return NULL;
         bst_node_copia(t->root, &copy->root);
         return copy;
 }
 
-void bst_node_copia(Node* src, Node** dest) {
+void bst_node_copia(bst_node* src, bst_node** dest) {
         if (!src) {
                 *dest = NULL;
                 return;
